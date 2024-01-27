@@ -5,9 +5,8 @@ see [Angueyra 2022](https://www.jneurosci.org/content/42/7/1254)
 The photoreceptor model is described by the following differential equations:
 
 1. **Rhodopsin Activity (R):**
-   $$\frac{dR}{dt} = -\sigma R + \Gamma \cdot \text{Stimulus}(t)$$
-* Where $P$ is the phosphodiesterase activity, $R$ is the rhodopsin activity, η is the rate constant for phosphodiesterase activation, and 
-ϕ is the decay rate of phosphodiesterase activity.
+   $$\frac{dR}{dt} = -\sigma R + \Gamma \cdot \text{Stimulus}$$
+* Where $R$ is the rhodopsin activity, $\sigma$ is the decay rate of rhodopsin activity, $\Gamma$ is a scaling factor for the stimulus, and Stimulus represents the light stimulus at time $t$.
 
 2. **Phosphodiesterase (PDE) Activity ($P$):**
 $$\frac{dP}{dt} = R + \eta - \phi P$$
