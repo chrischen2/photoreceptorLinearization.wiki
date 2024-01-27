@@ -15,7 +15,7 @@ $$\frac{dP}{dt} = R + \eta - \phi P$$
 
 3. **cGMP Concentration (G):**
    $$\frac{dG}{dt} = S - P \cdot G$$
-  * Where $G$ is the cGMP concentration, $S$ is the synthesis rate by guanylate cyclase ($GC$), and $P$ is the phosphodiesterase (PDE) activity. The synthesis rate $S$ is given by:
+  * Where $G$ is the cGMP concentration, $S$ is the synthesis rate by guanylate cyclase ($GC$), The synthesis rate $S$ is given by:
    $$S = \frac{S_{max}}{1 + \left(\frac{C}{K_{GC}}\right)^{m}}$$
    Here, $S_{max}$ is the maximum value of $S$, $C$ is the calcium concentration, $K_{GC}$ is the hill affinity for the cyclase, and $\text{m}$ is the cooperativity coefficient for the cyclase.
 
