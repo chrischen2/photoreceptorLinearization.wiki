@@ -35,11 +35,11 @@ whereas $a$ is the scaling factor, $\tau_D$ and $\tau_R$ are decay and rising ti
 ## Mathematical Formulation of the Inverted Photoreceptor Model
 
 ### Conversion from Photoreceptor Current Response to cGMP and Calcium Concentrations
-- **cGMP Conversion**: Converts the photoreceptor current response to cGMP concentration.
+- **compute target cGMP**: Converts the photoreceptor current response to cGMP concentration.
 $$G(t) = \left( -\frac{I(t)}{k} \right)^{\frac{1}{h}}$$
    whereas, $G(t)$ is the target cGMP concentration, $I(t)$ is the photoreceptor current response, as described above, $k$ is a constant relating cGMP to current, and $h$ is the cooperativity for the cGMP-current relation
 
-- **Calcium Conversion**: Calculates the calcium concentration from the current response.
+- **compute target Calcium concentration**: Calculates the calcium concentration from the current response.
   $$C(t)= -\cdot \mathcal{F}^{-1}\left( \mathcal{F}(\text{I(t)}) \cdot \mathcal{F}(\text{calciumFilter}) \right)$$
   where `q` is the conversion factor from current to calcium, $C(t)$ is the target calcium concentration and `calciumFilter` is the exponential decay based on the `beta` parameter as described below. $\mathcal{F}$ and $\mathcal{F}^{-1}$ denote the Fourier transform and its inverse, respectively.
 
@@ -47,7 +47,7 @@ $$G(t) = \left( -\frac{I(t)}{k} \right)^{\frac{1}{h}}$$
    $$\text{calciumFilter} = q \cdot e^{-\tau \cdot \beta}$$ 
 where $\beta$ is a model parameter related to the rate of calcium removal, $\Delta t$ is the time interval at which measurements are taken, and `t` is the time vector.
 
-### the Synthesis rate 
+### Derive the Synthesis Rate 
   $$\text{S} = \frac{S_{Max}}{1 + \left( \frac{C(t)}{K_{GC}} \right)^{m}}$$
   where $S_{Max}$ is the maximum synthesis rate as described above, $C(t)$ is the target calcium concentration, $K_{GC}$ is the hill affinity for the cyclase, and $m$ is the cooperativity coefficient for the cyclase.
 
@@ -58,13 +58,13 @@ where $\beta$ is a model parameter related to the rate of calcium removal, $\Del
 
 ### Stimulus Estimation
 - **Estimated Stimulus**: Inverts the model to estimate the original stimulus.
-  $$\text{estimatedStimulus} = \mathcal{F}^{-1}\left( \frac{\mathcal{F}(P(t))}{\mathcal{F}(\text{opsinFilter}) \cdot \mathcal{F}(\text{pdeFilter})} \right) $$
+  $$Stim_{estimated} = \mathcal{F}^{-1}\left( \frac{\mathcal{F}(P(t))}{\mathcal{F}(\text{opsinFilter}) \cdot \mathcal{F}(\text{pdeFilter})} \right) $$
   where `opsinFilter` and `pdeFilter` are the impulse responses of the opsin and PDE stages of the phototransduction cascade.
 
 - **Opsin Filter**: Represents the impulse response from the stimulus to opsin activity.
   $$\text{opsinFilter} = \gamma \cdot e^{-\tau \cdot \sigma}$$
-  where \(\gamma\) and \(\sigma\) are model parameters described abobe
+  where $\gamma$ and $\sigma$ are model parameters described abobe
 
 - **PDE Filter**: Describes the impulse response from opsin activity to PDE activity.
   $$\text{pdeFilter} = e^{-\tau \cdot \phi}$$
-  where \(\phi\) is a model parameter described above
+  where $\phi$ is a model parameter described above
