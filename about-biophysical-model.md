@@ -21,7 +21,13 @@ $$\frac{dP}{dt} = R + \eta - \phi P$$
 
 4. **Calcium Concentration (C):**
    $$\frac{dC}{dt} = \text{q} \cdot I(t)- \beta C$$
-* Where $C$ is the calcium concentration, $\text{q}$ is a scaling factor derived from steady-state conditions, $\beta$ is the rate constant for calcium extrusion by $Na^{+}/K^{+},Ca^{2+}$ exchanger, $I(t)$ is the photoreceptor outer segment current carried by cGMP-gated channels, described below:
+* Where $C$ is the calcium concentration, $\text{q}$ is a scaling factor derived from steady-state conditions, $\beta$ is the rate constant for calcium extrusion by $Na^{+}/K^{+}, Ca^{2+}$ exchanger, $I(t)$ is the photoreceptor outer segment current carried by cGMP-gated channels, described below:
 5. **Photoreceptor Current Response:**
    $$I(t) = k \cdot G^h$$
 * Where $I(t)$ is the output photoreceptor current, $k$ is a constant relating cGMP to current, $G$ is the cGMP concentration, and $h$ is the cooperativity for the cGMP-current relation.
+
+
+# Linear Model Equations
+The linear models used to generate the target response were obtained by fitting a parameterized linear filter to the response of the full model to low-contrast Gaussian noise (see [Angueyra and Rieke 2013](https://www.nature.com/articles/nn.3534)). The filter is defined as:
+$$I(t) = a \left(\frac{t}{\tau_{D}}\right)^{3} \cdot \exp\left(-\frac{t}{\tau_{R}}\right)/\left( 1+\left(\frac{t}{\tau_{D}}\right)^{3}\right)$$
+whereas $a$ is the scaling factor, $\tau_D$ and $\tau_R$ are decay and rising time constants respectively. 
