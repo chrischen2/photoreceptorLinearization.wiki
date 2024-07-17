@@ -36,8 +36,8 @@ whereas $a$ is the scaling factor, $\tau_D$ and $\tau_R$ are decay and rising ti
 
 ### Conversion from Photoreceptor Current Response to cGMP and Calcium Concentrations
 - **compute target cGMP**: Converts the photoreceptor current response to cGMP concentration.
-$$G(t) = \left( -\frac{I(t)}{k} \right)^{\frac{1}{h}}$$
-   whereas, $G(t)$ is the target cGMP concentration, $I(t)$ is the photoreceptor current response, as described above, $k$ is a constant relating cGMP to current, and $h$ is the cooperativity for the cGMP-current relation
+$$G(t) = \left( -\frac{I(t)}{k} \right)^{\frac{1}{n}}$$
+   whereas, $G(t)$ is the target cGMP concentration, $I(t)$ is the photoreceptor current response, as described above, $k$ is a constant relating cGMP to current, and $n$ is the cooperativity for the cGMP-current relation
 
 - **compute target Calcium concentration**: Calculates the calcium concentration from the current response.
   $$C(t)= -\cdot \mathcal{F}^{-1}\left( \mathcal{F}(\text{I(t)}) \cdot \mathcal{F}(\text{calciumFilter}) \right)$$
