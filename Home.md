@@ -23,8 +23,8 @@ $$\frac{dP}{dt} = R + \eta - \phi P$$
    $$\frac{dC}{dt} = \text{q} \cdot I(t)- \beta C$$
 * Where $C$ is the calcium concentration, $\text{q}$ is a scaling factor derived from steady-state conditions, $\beta$ is the rate constant for calcium extrusion by $Na^{+}/K^{+}, Ca^{2+}$ exchanger, $I(t)$ is the photoreceptor outer segment current carried by cGMP-gated channels, described below:
 5. **Photoreceptor Current Response:**
-   $$I(t) = k \cdot G^h$$
-* Where $I(t)$ is the output photoreceptor current, $k$ is a constant relating cGMP to current, $G$ is the cGMP concentration, and $h$ is the cooperativity for the cGMP-current relation.
+   $$I(t) = k \cdot G^n$$
+* Where $I(t)$ is the output photoreceptor current, $k$ is a constant relating cGMP to current, $G$ is the cGMP concentration, and $n$ is the cooperativity for the cGMP-current relation.
 
 
 # Linear Model Equations
